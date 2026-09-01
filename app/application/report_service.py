@@ -41,6 +41,6 @@ def build_report(lines: Iterable[str]) -> List[ReportRaw]:
             total_count=total_counts[lemma],
             per_line_counts=per_line_counts[lemma],
         )
-        for lemma in sorted(total_counts.keys())
+        for lemma in sorted(total_counts.keys(), key=lambda l: (-total_counts[l], l))
     ]
     return rows
